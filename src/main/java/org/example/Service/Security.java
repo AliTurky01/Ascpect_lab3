@@ -1,0 +1,19 @@
+package org.example.Service;
+
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+
+@Component
+@Aspect
+@Order(1)
+public class Security {
+
+    @Before("execution(* org.example.Service.AccountService.*(..))")
+    public void securityBefore()
+    {
+        System.out.println("SECURITY");
+    }
+
+}
